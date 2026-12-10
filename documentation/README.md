@@ -1,13 +1,5 @@
-## Production Order Dashboard
-A single-page ERP dashboard where manufacturing managers can sign in, view, prioritize, filter, create, reschedule, and update production orders.
-
-| Layer    | Tech                                                            |
-| -------- | --------------------------------------------------------------- |
-| Frontend | Vue 3, Pinia, Tailwind CSS, Vite                                |
-| Backend  | Node.js, Express, `pg` (`node-postgres`), HS256 JWT + `bcrypt`  |
-| Database | PostgreSQL (local install: `users` & `production_orders`)       |
-
-All code is plain JavaScript (ES Modules). See [docs/PRD.md](docs/PRD.md) for product requirements.
+## APP URL
+https://sudu-ai-pretask.vercel.app/ 
 
 ## SET UP GUIDE
 # 1. Set up backend
