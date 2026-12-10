@@ -29,11 +29,6 @@ function throwIfErrors(details) {
   }
 }
 
-/**
- * Validates and normalizes query parameters for GET /api/orders.
- * @param {Record<string, unknown>} query
- * @returns {{ page: number, limit: number, status: string | null }}
- */
 export function validateListOrdersQuery(query) {
   const rawPage = query?.page;
   const rawLimit = query?.limit;
@@ -78,13 +73,6 @@ export function validateListOrdersQuery(query) {
   return { page, limit, status };
 }
 
-/**
- * Validates and normalizes the body for POST /api/orders.
- * Due date must be today or in the future.
- * @param {Record<string, unknown>} body
- * @param {Date} [now]
- * @returns {{ productName: string, quantity: number, dueDate: string }}
- */
 export function validateCreateOrder(body, now = new Date()) {
   const { productName, quantity, dueDate } = body ?? {};
   const details = {};
@@ -110,10 +98,6 @@ export function validateCreateOrder(body, now = new Date()) {
   return { productName: name, quantity, dueDate };
 }
 
-/**
- * Validates the :id route param.
- * @returns {number}
- */
 export function validateOrderId(rawId) {
   const id = Number(rawId);
   if (!/^\d+$/.test(String(rawId)) || !Number.isSafeInteger(id) || id < 1) {
@@ -124,10 +108,6 @@ export function validateOrderId(rawId) {
   return id;
 }
 
-/**
- * Validates a status-only update payload.
- * @returns {{ status: string }}
- */
 export function validateUpdateStatus(body) {
   const { status } = body ?? {};
   if (!ORDER_STATUSES.includes(status)) {
@@ -138,13 +118,6 @@ export function validateUpdateStatus(body) {
   return { status };
 }
 
-/**
- * Validates the body for PATCH /api/orders/:id (status update and/or due-date rescheduling).
- * Rescheduled due dates must not be earlier than the current date.
- * @param {Record<string, unknown>} body
- * @param {Date} [now]
- * @returns {{ status?: string, dueDate?: string }}
- */
 export function validateUpdateOrder(body, now = new Date()) {
   const { status, dueDate } = body ?? {};
   if (status === undefined && dueDate === undefined) {

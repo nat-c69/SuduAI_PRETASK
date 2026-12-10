@@ -5,16 +5,6 @@ import { createOrderRouter } from './modules/orders/order.routes.js';
 import { createRequireAuth } from './middleware/requireAuth.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
-/**
- * Builds the Express app. Dependencies are injected so the app can be
- * tested without a real database.
- * @param {{
- *   orderService: ReturnType<import('./modules/orders/order.service.js').createOrderService>,
- *   authService?: ReturnType<import('./modules/auth/auth.service.js').createAuthService>,
- *   jwtSecret: string,
- *   corsOrigin?: string
- * }} deps
- */
 export function createApp({ orderService, authService, jwtSecret, corsOrigin }) {
   const app = express();
 

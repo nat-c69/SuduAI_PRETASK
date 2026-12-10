@@ -1,9 +1,3 @@
-/**
- * Database bootstrap script (no psql required).
- *
- *   npm run db:schema  -> create database (if missing) + apply schema
- *   npm run db:init    -> same as above + insert sample data
- */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

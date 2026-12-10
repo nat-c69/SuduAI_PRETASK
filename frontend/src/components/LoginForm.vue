@@ -3,7 +3,7 @@ import { reactive, ref } from 'vue';
 import { useAuthStore } from '../stores/authStore.js';
 
 const authStore = useAuthStore();
-const mode = ref('login'); // 'login' | 'register'
+const mode = ref('login');
 const form = reactive({ username: '', password: '' });
 const fieldErrors = ref({});
 const formError = ref('');
@@ -97,7 +97,6 @@ const inputClass = (field) => [
             v-model="form.username"
             type="text"
             autocomplete="username"
-            placeholder="manager"
             :class="inputClass('username')"
           />
           <p v-if="fieldErrors.username" class="mt-1 text-xs text-red-600">{{ fieldErrors.username }}</p>
@@ -110,7 +109,6 @@ const inputClass = (field) => [
             v-model="form.password"
             type="password"
             :autocomplete="mode === 'register' ? 'new-password' : 'current-password'"
-            placeholder="••••••••"
             :class="inputClass('password')"
           />
           <p v-if="fieldErrors.password" class="mt-1 text-xs text-red-600">{{ fieldErrors.password }}</p>
@@ -132,11 +130,6 @@ const inputClass = (field) => [
           }}
         </button>
       </form>
-
-      <p v-if="mode === 'login'" class="mt-4 text-center text-xs text-slate-500">
-        Default seeded account: <code class="font-mono text-slate-700">manager</code> /
-        <code class="font-mono text-slate-700">manager123</code>
-      </p>
     </div>
   </div>
 </template>

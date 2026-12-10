@@ -18,7 +18,6 @@ export function errorHandler(err, _req, res, _next) {
     });
   }
 
-  // Malformed JSON request body (thrown by express.json()).
   if (err?.type === 'entity.parse.failed') {
     return res.status(400).json({
       error: { code: 'INVALID_JSON', message: 'Request body must be valid JSON.' },

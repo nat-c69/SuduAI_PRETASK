@@ -1,9 +1,5 @@
 import { validateAuthCredentials } from './auth.validator.js';
 
-/**
- * HTTP handlers for authentication endpoints.
- * @param {ReturnType<import('./auth.service.js').createAuthService>} authService
- */
 export function createAuthController(authService) {
   return {
     async register(req, res, next) {

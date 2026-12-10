@@ -1,14 +1,4 @@
-/**
- * Operational error with an HTTP status and a stable machine-readable code.
- * Thrown by validators/services and rendered by the error handler middleware.
- */
 export class AppError extends Error {
-  /**
-   * @param {number} status HTTP status code
-   * @param {string} code Machine-readable error code
-   * @param {string} message Human-readable message
-   * @param {Record<string, string>} [details] Optional field-level details
-   */
   constructor(status, code, message, details) {
     super(message);
     this.name = 'AppError';

@@ -1,7 +1,3 @@
--- Sample data: idempotent, safe to re-run without duplicating rows.
-
--- Default manager login: username "manager", password "manager123" (bcrypt, 10 salt rounds).
--- If "manager" was previously seeded with a non-bcrypt hash, upgrade it automatically.
 INSERT INTO users (username, password_hash)
 VALUES ('manager', '$2b$10$rAuK2j43e5DiguEpzlymBulKIQIy6WpJ2WO2gnBe1uVm5rW8FFVWu')
 ON CONFLICT (username)

@@ -3,10 +3,6 @@ import { verifyJwt } from '../utils/jwt.js';
 
 const BEARER_PREFIX = /^Bearer\s+(.+)$/i;
 
-/**
- * Express middleware that requires a valid HS256 Bearer JWT.
- * @param {string} jwtSecret
- */
 export function createRequireAuth(jwtSecret) {
   return function requireAuth(req, _res, next) {
     const header = req.headers?.authorization;

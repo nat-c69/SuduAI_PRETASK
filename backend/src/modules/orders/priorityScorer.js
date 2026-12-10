@@ -1,10 +1,5 @@
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-/**
- * Formats a Date as local 'YYYY-MM-DD'.
- * @param {Date} [now]
- * @returns {string}
- */
 export function toLocalIsoDate(now = new Date()) {
   const pad = (n) => String(n).padStart(2, '0');
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -22,14 +17,6 @@ function getTierLabel(score) {
   return 'Low';
 }
 
-/**
- * Mock AI-driven priority scoring model combining due-date urgency (0–65 pts)
- * and logarithmic batch quantity weight (0–35 pts) into a 0–100 score.
- *
- * @param {{ quantity: number, dueDate: string, status: string }} order
- * @param {Date} [now]
- * @returns {{ score: number, label: 'Critical'|'High'|'Medium'|'Low', reason: string }}
- */
 export function computePriorityScore({ quantity, dueDate, status }, now = new Date()) {
   if (status === 'Completed') {
     return {

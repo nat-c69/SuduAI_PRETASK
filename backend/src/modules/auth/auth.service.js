@@ -4,14 +4,6 @@ import { hashPassword, verifyPassword } from '../../utils/password.js';
 
 const PG_UNIQUE_VIOLATION = '23505';
 
-/**
- * Authentication domain service backed by the `users` repository.
- * @param {{
- *   userRepository: ReturnType<import('./auth.repository.js').createUserRepository>,
- *   jwtSecret: string,
- *   jwtExpiresInSeconds?: number
- * }} deps
- */
 export function createAuthService({ userRepository, jwtSecret, jwtExpiresInSeconds = 8 * 60 * 60 }) {
   function buildSession(user) {
     const token = signJwt(

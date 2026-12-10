@@ -4,11 +4,6 @@ const USERNAME_PATTERN = /^[A-Za-z0-9_.-]{3,64}$/;
 const MIN_PASSWORD_LENGTH = 6;
 const MAX_PASSWORD_LENGTH = 128;
 
-/**
- * Validates login or registration credentials.
- * @param {Record<string, unknown>} body
- * @returns {{ username: string, password: string }}
- */
 export function validateAuthCredentials(body) {
   const { username, password } = body ?? {};
   const details = {};

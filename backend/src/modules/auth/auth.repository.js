@@ -1,7 +1,3 @@
-/**
- * Data access for the PostgreSQL `users` table.
- * @param {{ query: Function }} db
- */
 export function createUserRepository(db) {
   return {
     async findByUsername(username) {

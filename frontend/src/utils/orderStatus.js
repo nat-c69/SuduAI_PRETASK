@@ -6,13 +6,6 @@ export function isReadOnlyStatus(status) {
   return status === 'Completed';
 }
 
-/**
- * Returns the next status in the forward-only lifecycle:
- * Pending -> In Progress -> Completed.
- * Completed is terminal, so it has no next status.
- * @param {string} status
- * @returns {string | null}
- */
 export function getNextStatus(status) {
   if (status === 'Pending') return 'In Progress';
   if (status === 'In Progress') return 'Completed';
@@ -24,10 +17,6 @@ const ACTION_LABELS = Object.freeze({
   'In Progress': 'Complete',
 });
 
-/**
- * @param {string} status Current status
- * @returns {string | null} null when no action is available (Completed)
- */
 export function getStatusActionLabel(status) {
   return ACTION_LABELS[status] ?? null;
 }

@@ -6,13 +6,6 @@ function signSegment(unsignedToken, secret) {
   return crypto.createHmac('sha256', secret).update(unsignedToken).digest('base64url');
 }
 
-/**
- * Signs an HS256 JWT token (RFC 7519).
- * @param {Record<string, unknown>} payload
- * @param {string} secret
- * @param {number} [expiresInSeconds]
- * @returns {string}
- */
 export function signJwt(payload, secret, expiresInSeconds = 8 * 60 * 60) {
   const nowSeconds = Math.floor(Date.now() / 1000);
   const fullPayload = {
@@ -26,12 +19,6 @@ export function signJwt(payload, secret, expiresInSeconds = 8 * 60 * 60) {
   return `${unsignedToken}.${signature}`;
 }
 
-/**
- * Verifies an HS256 JWT token and returns its decoded payload, or null if invalid/expired.
- * @param {string} token
- * @param {string} secret
- * @returns {Record<string, unknown> | null}
- */
 export function verifyJwt(token, secret) {
   if (typeof token !== 'string') return null;
   const parts = token.split('.');

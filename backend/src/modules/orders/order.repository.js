@@ -1,19 +1,5 @@
-/**
- * Data access for production orders. Only parameterized SQL lives here.
- *
- * @typedef {Object} Order
- * @property {number} id
- * @property {string} productName
- * @property {number} quantity
- * @property {'Pending'|'In Progress'|'Completed'} status
- * @property {string} dueDate     YYYY-MM-DD
- * @property {string} createdAt   ISO timestamp
- * @property {string} updatedAt   ISO timestamp
- */
-
 const COLUMNS = 'id, product_name, quantity, status, due_date, created_at, updated_at';
 
-/** Maps a snake_case DB row to the camelCase API shape. */
 function toOrder(row) {
   return {
     id: row.id,
@@ -26,17 +12,8 @@ function toOrder(row) {
   };
 }
 
-/**
- * @param {{ query: Function }} db A pg Pool (or anything with a compatible query method)
- */
 export function createOrderRepository(db) {
   return {
-    /**
-     * Retrieves a single sorted page of orders (optionally filtered by status)
-     * along with the matching total row count.
-     * @param {{ limit: number, offset: number, status?: string | null }} query
-     * @returns {Promise<{ items: Order[], total: number }>}
-     */
     async findAll({ limit, offset, status = null }) {
       const hasStatus = Boolean(status);
       const listSql = hasStatus
@@ -67,7 +44,6 @@ export function createOrderRepository(db) {
       };
     },
 
-    /** @returns {Promise<Order|null>} */
     async findById(id) {
       const { rows } = await db.query(
         `SELECT ${COLUMNS} FROM production_orders WHERE id = $1`,
@@ -76,7 +52,6 @@ export function createOrderRepository(db) {
       return rows[0] ? toOrder(rows[0]) : null;
     },
 
-    /** @returns {Promise<Order>} */
     async create({ productName, quantity, dueDate, status }) {
       const { rows } = await db.query(
         `INSERT INTO production_orders (product_name, quantity, due_date, status)
@@ -87,13 +62,6 @@ export function createOrderRepository(db) {
       return toOrder(rows[0]);
     },
 
-    /**
-     * Updates status and/or due_date on an existing, non-Completed order.
-     * Completed orders are read-only, so they are never matched by this UPDATE.
-     * @param {number} id
-     * @param {{ status?: string, dueDate?: string }} fields
-     * @returns {Promise<Order|null>} null when the order is missing or Completed
-     */
     async update(id, { status, dueDate }) {
       const sets = [];
       const params = [];

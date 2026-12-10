@@ -2,11 +2,6 @@ import { AppError } from '../../utils/AppError.js';
 import { DEFAULT_ORDER_STATUS } from './order.constants.js';
 import { computePriorityScore, toLocalIsoDate } from './priorityScorer.js';
 
-/**
- * Business rules for production orders. Independent of HTTP and SQL details.
- * @param {ReturnType<import('./order.repository.js').createOrderRepository>} orderRepository
- * @param {{ now?: () => Date }} [options]
- */
 export function createOrderService(orderRepository, { now = () => new Date() } = {}) {
   function attachPriority(order) {
     return {
@@ -42,17 +37,10 @@ export function createOrderService(orderRepository, { now = () => new Date() } =
       return attachPriority(created);
     },
 
-    /**
-     * Updates order status and/or reschedules dueDate.
-     * Rules:
-     *  1. Completed is a terminal, read-only status: no status or due-date changes.
-     *  2. Any non-completed order can be rescheduled (overdue or not).
-     *  3. New dueDate cannot be earlier than current date.
-     */
     async updateOrder(id, { status, dueDate }) {
       if (dueDate !== undefined && dueDate < toLocalIsoDate(now())) {
-        throw AppError.validation('New due date cannot be earlier than today.', {
-          dueDate: 'New due date cannot be earlier than today.',
+        throw AppError.validation('Due date cannot be earlier than today.', {
+          dueDate: 'Due date cannot be earlier than today.',
         });
       }
 
@@ -60,8 +48,6 @@ export function createOrderService(orderRepository, { now = () => new Date() } =
       if (!existing) throw AppError.notFound(`Production order ${id} not found.`);
       if (existing.status === 'Completed') throw readOnlyError();
 
-      // The repository only updates rows that are not Completed, so a concurrent
-      // completion between findById and update is also rejected.
       const updated = await orderRepository.update(id, { status, dueDate });
       if (!updated) throw readOnlyError();
       return attachPriority(updated);
@@ -70,7 +56,7 @@ export function createOrderService(orderRepository, { now = () => new Date() } =
 }
 
 function readOnlyError() {
-  return AppError.validation('Completed orders are read-only and cannot be modified.', {
-    status: 'Completed orders are read-only and cannot be modified.',
+  return AppError.validation('Completed orders cannot be modified.', {
+    status: 'Completed orders cannot be modified.',
   });
 }
