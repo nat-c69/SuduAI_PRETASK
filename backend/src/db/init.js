@@ -15,6 +15,7 @@ const withSeed = process.argv.includes('--seed');
 const INVALID_CATALOG_NAME = '3D000';
 
 async function ensureDatabaseExists() {
+  if (env.databaseUrl) return;
   const probe = new pg.Client(env.db);
   try {
     await probe.connect();
